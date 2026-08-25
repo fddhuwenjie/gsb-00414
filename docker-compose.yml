@@ -1,0 +1,33 @@
+services:
+  bgivision:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bgivision-app
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      # Mount models directory for YOLO models
+      - ./backend/models:/app/models:ro
+      # Mount templates directory for template matching
+      - ./backend/templates:/app/templates:ro
+    # For headless operation, no display needed
+    # Uncomment below for GUI support (requires X11 forwarding)
+    # environment:
+    #   - DISPLAY=${DISPLAY}
+    # volumes:
+    #   - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    networks:
+      - bgivision-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "from game_task import TaskContext; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  bgivision-network:
+    driver: bridge

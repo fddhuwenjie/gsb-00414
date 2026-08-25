@@ -1,0 +1,30 @@
+[project]
+name = "bgivision"
+version = "1.0.0"
+description = "BGI Vision - Desktop Recognition System"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python-headless>=4.8.0",
+    "pyautogui>=0.9.54",
+    "pillow>=10.0.0",
+    "paddlepaddle>=2.5.0",
+    "paddleocr>=2.7.0",
+    "onnxruntime>=1.16.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+]
